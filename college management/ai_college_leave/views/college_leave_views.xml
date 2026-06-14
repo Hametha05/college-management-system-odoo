@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_college_leave" model="ir.actions.act_window">
+        <field name="name">Leave</field>
+        <field name="res_model">college.leave</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+
+    <record id="view_college_leave_tree" model="ir.ui.view">
+        <field name="name">college.leave.list</field>
+        <field name="model">college.leave</field>
+        <field name="arch" type="xml">
+            <list string="Leave Requests">
+                <field name="student_id"/>
+                <field name="leave_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="days"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_leave_form" model="ir.ui.view">
+        <field name="name">college.leave.form</field>
+        <field name="model">college.leave</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-success" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="leave_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="days" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="reason"/>
+                            <field name="approved_by" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_college_leave_calendar" model="ir.ui.view">
+        <field name="name">college.leave.calendar</field>
+        <field name="model">college.leave</field>
+        <field name="arch" type="xml">
+            <calendar string="Leave Calendar" date_start="date_from" date_stop="date_to">
+                <field name="student_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+</odoo>

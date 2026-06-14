@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_college_leave_user,access.college.leave.user,model_college_leave,,1,0,0,0
+access_college_leave_student,access.college.leave.student,model_college_leave,ai_college_leave.group_college_student,1,0,1,0
+access_college_leave_teacher,access.college.leave.teacher,model_college_leave,ai_college_leave.group_college_teacher,1,1,0,0
+access_college_leave_admin,access.college.leave.admin,model_college_leave,ai_college_leave.group_college_admin,1,1,1,1
+access_college_leave_system,access.college.leave.system,model_college_leave,base.group_system,1,1,1,1

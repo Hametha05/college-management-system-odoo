@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_college_dashboard_form" model="ir.ui.view">
+        <field name="name">college.dashboard.form</field>
+        <field name="model">college.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="College Dashboard" edit="false">
+                <sheet>
+                    <group>
+                        <field name="total_students"/>
+                        <field name="attendance_percentage"/>
+                        <field name="leave_count"/>
+                        <field name="pass_percentage"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_college_dashboard" model="ir.actions.act_window">
+        <field name="name">College Dashboard</field>
+        <field name="res_model">college.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_college_dashboard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

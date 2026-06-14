@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_college_subject_list" model="ir.ui.view">
+        <field name="name">college.subject.list</field>
+        <field name="model">college.subject</field>
+        <field name="arch" type="xml">
+            <list string="Subjects">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_subject_form" model="ir.ui.view">
+        <field name="name">college.subject.form</field>
+        <field name="model">college.subject</field>
+        <field name="arch" type="xml">
+            <form string="Subject">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_college_exam_list" model="ir.ui.view">
+        <field name="name">college.exam.list</field>
+        <field name="model">college.exam</field>
+        <field name="arch" type="xml">
+            <list string="Exams">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="exam_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_exam_form" model="ir.ui.view">
+        <field name="name">college.exam.form</field>
+        <field name="model">college.exam</field>
+        <field name="arch" type="xml">
+            <form string="Exam">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="department_id"/>
+                        <field name="exam_date"/>
+                        <field name="subject_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_college_marks_list" model="ir.ui.view">
+        <field name="name">college.marks.list</field>
+        <field name="model">college.marks</field>
+        <field name="arch" type="xml">
+            <list string="Marks">
+                <field name="student_id"/>
+                <field name="exam_id"/>
+                <field name="subject_id"/>
+                <field name="obtained_marks"/>
+                <field name="grade"/>
+                <field name="result"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_marks_form" model="ir.ui.view">
+        <field name="name">college.marks.form</field>
+        <field name="model">college.marks</field>
+        <field name="arch" type="xml">
+            <form string="Marks">
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="exam_id"/>
+                        <field name="subject_id"/>
+                        <field name="max_marks"/>
+                        <field name="obtained_marks"/>
+                        <field name="grade" readonly="1"/>
+                        <field name="result" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_college_result_list" model="ir.ui.view">
+        <field name="name">college.result.list</field>
+        <field name="model">college.result</field>
+        <field name="arch" type="xml">
+            <list string="Results">
+                <field name="student_id"/>
+                <field name="exam_id"/>
+                <field name="total_marks"/>
+                <field name="percentage"/>
+                <field name="rank"/>
+                <field name="result_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_result_form" model="ir.ui.view">
+        <field name="name">college.result.form</field>
+        <field name="model">college.result</field>
+        <field name="arch" type="xml">
+            <form string="Result">
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="exam_id"/>
+                        <field name="total_marks" readonly="1"/>
+                        <field name="percentage" readonly="1"/>
+                        <field name="rank" readonly="1"/>
+                        <field name="result_status" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

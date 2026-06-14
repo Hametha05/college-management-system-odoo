@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_college_student" model="res.groups">
+        <field name="name">College Student</field>
+    </record>
+
+    <record id="group_college_teacher" model="res.groups">
+        <field name="name">College Teacher</field>
+    </record>
+
+    <record id="group_college_admin" model="res.groups">
+        <field name="name">College Admin</field>
+        <field name="implied_ids" eval="[(4, ref('group_college_teacher')), (4, ref('group_college_student'))]"/>
+    </record>
+
+    <!-- Ensure system administrator has all college leave rights -->
+    <record id="group_system_inherit_college_leave" model="res.groups">
+        <field name="name">System Admin (College Leave Access)</field>
+        <field name="implied_ids" eval="[(4, ref('ai_college_leave.group_college_admin'))]"/>
+    </record>
+</odoo>

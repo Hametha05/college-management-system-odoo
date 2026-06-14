@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_college_leave" name="Leave" parent="ai_college_student.menu_college_root" action="action_college_leave" sequence="30"/>
+</odoo>

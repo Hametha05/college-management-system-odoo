@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_college_subject,access.college.subject,model_college_subject,,1,1,1,1
+access_college_exam,access.college.exam,model_college_exam,,1,1,1,1
+access_college_marks,access.college.marks,model_college_marks,,1,1,1,1
+access_college_result,access.college.result,model_college_result,,1,1,1,1

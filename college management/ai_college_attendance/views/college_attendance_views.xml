@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_college_attendance_tree" model="ir.ui.view">
+        <field name="name">college.attendance.tree</field>
+        <field name="model">college.attendance</field>
+        <field name="arch" type="xml">
+            <list string="Attendance">
+                <field name="student_id"/>
+                <field name="department_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="total_hours"/>
+                <field name="late_checkin"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_college_attendance_form" model="ir.ui.view">
+        <field name="name">college.attendance.form</field>
+        <field name="model">college.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="department_id" readonly="1"/>
+                        <field name="status"/>
+                    </group>
+                    <group>
+                        <field name="check_in"/>
+                        <field name="check_out"/>
+                        <field name="total_hours" readonly="1"/>
+                        <field name="late_checkin" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_college_attendance_search" model="ir.ui.view">
+        <field name="name">college.attendance.search</field>
+        <field name="model">college.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="department_id"/>
+                <field name="check_in" filter_domain="[]"/>
+                <filter name="filter_late" string="Late" domain="[('late_checkin','>', 0)]"/>
+                <filter name="group_department" string="Group by Department" context="{'group_by':'department_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_college_attendance_graph" model="ir.ui.view">
+        <field name="name">college.attendance.graph</field>
+        <field name="model">college.attendance</field>
+        <field name="arch" type="xml">
+            <graph string="Monthly Attendance" type="bar">
+                <field name="check_in" type="row"/>
+                <field name="total_hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_college_attendance_pivot" model="ir.ui.view">
+        <field name="name">college.attendance.pivot</field>
+        <field name="model">college.attendance</field>
+        <field name="arch" type="xml">
+            <pivot string="Attendance Pivot">
+                <field name="department_id" type="row"/>
+                <field name="student_id" type="row"/>
+                <field name="total_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

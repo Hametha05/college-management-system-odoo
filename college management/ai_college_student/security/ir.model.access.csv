@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_college_department,access.college.department,model_college_department,,1,1,1,1
+access_college_skill,access.college.skill,model_college_skill,,1,1,1,1
+access_college_student,access.college.student,model_college_student,,1,1,1,1
